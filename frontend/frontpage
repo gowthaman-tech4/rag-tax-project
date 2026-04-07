@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tax AI - Optimization and Advisory Platform</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background-color: #0a0a0a; 
+            color: #e0e0e0; 
+            display: flex; 
+            flex-direction: column; 
+            height: 100vh; 
+        }
+        header { 
+            background: linear-gradient(135deg, #1a237e, #0d47a1); 
+            padding: 20px; 
+            text-align: center; 
+            box-shadow: 0 2px 10px rgba(0,0,0,0.5); 
+        }
+        .logo { 
+            font-size: 2em; 
+            font-weight: bold; 
+            color: #00c853; 
+            margin-bottom: 5px; 
+        }
+        .subtitle { 
+            font-size: 0.9em; 
+            color: #cfd8dc; 
+        }
+        .chat-container { 
+            flex: 1; 
+            display: flex; 
+            max-width: 800px; 
+            margin: 0 auto; 
+            width: 100%; 
+            padding: 20px; 
+        }
+        .messages { 
+            flex: 1; 
+            overflow-y: auto; 
+            padding: 10px; 
+            border: 1px solid #333; 
+            border-radius: 10px; 
+            background: #121212; 
+            margin-bottom: 20px; 
+        }
+        .message { 
+            margin: 10px 0; 
+            padding: 10px; 
+            border-radius: 10px; 
+            max-width: 70%; 
+        }
+        .user-message { 
+            background: #00c853; 
+            color: #000; 
+            margin-left: auto; 
+            text-align: right; 
+        }
+        .ai-message { 
+            background: #1f1f1f; 
+            color: #e0e0e0; 
+            margin-right: auto; 
+        }
+        .input-area { 
+            display: flex; 
+            gap: 10px; 
+        }
+        input[type="text"] { 
+            flex: 1; 
+            padding: 15px; 
+            border: 1px solid #333; 
+            border-radius: 25px; 
+            background: #1f1f1f; 
+            color: #e0e0e0; 
+            font-size: 1em; 
+        }
+        input[type="text"]::placeholder { color: #888; }
+        button { 
+            padding: 15px 20px; 
+            background: #00c853; 
+            color: #000; 
+            border: none; 
+            border-radius: 25px; 
+            cursor: pointer; 
+            font-weight: bold; 
+        }
+        button:hover { background: #00e676; }
+        .chart-container { 
+            width: 100%; 
+            height: 300px; 
+            margin: 20px 0; 
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">TAX AI</div>
+        <div class="subtitle">Optimization & Advisory Platform</div>
+    </header>
+    
+    <div class="chat-container">
+        <div class="messages" id="messages">
+            <div class="message ai-message">
+                <strong>Tax AI:</strong> Hello! I'm your AI tax advisor. Ask me how to optimize your taxes, e.g., "Optimize ₹10L salary with HRA and ELSS."
+            </div>
+        </div>
+        
+        <div class="input-area">
+            <input type="text" id="userInput" placeholder="Type your tax query here..." onkeypress="if(event.key==='Enter') sendMessage()">
+            <button onclick="sendMessage()">Send</button>
+        </div>
+    </div>
+
+    <script>
+        let messageCount = 0;
+        const ctx = document.createElement('canvas'); // Placeholder for chart
+
+        function sendMessage() {
+            const input = document.getElementById('userInput');
+            const messages = document.getElementById('messages');
+            const query = input.value.trim();
+            if (!query) return;
+
+            // Add user message
+            const userMsg = document.createElement('div');
+            userMsg.className = 'message user-message';
+            userMsg.innerHTML = `<strong>You:</strong> ${query}`;
+            messages.appendChild(userMsg);
+            input.value = '';
+
+            // Simulate AI response
+            setTimeout(() => {
+                messageCount++;
+                const aiMsg = document.createElement('div');
+                aiMsg.className = 'message ai-message';
+                if (messageCount === 1) {
+                    aiMsg.innerHTML = `
+                        <strong>Tax AI:</strong> For a ₹10L salary under the old regime, claim ₹1.5L Section 80C (ELSS) and HRA exemption (min of actual HRA, rent-10% salary, 50% salary in metros) to save ~₹37,500. Here's a breakdown:<br>
+                        <canvas id="taxChart" class="chart-container"></canvas>
+                        <script>
+                            const ctx = document.getElementById('taxChart').getContext('2d');
+                            new Chart(ctx, {
+                                type: 'pie',
+                                data: {
+                                    labels: ['Taxable Income', 'Deductions', 'Savings'],
+                                    datasets: [{ data: [750000, 150000, 37500], backgroundColor: ['#1A237E', '#00C853', '#FFD700'] }]
+                                },
+                                options: { responsive: true }
+                            });
+                        </script>
+                    `;
+                } else {
+                    aiMsg.innerHTML = `<strong>Tax AI:</strong> Based on your query, switch to old regime for max deductions. Total savings: ₹45,000. Upload Form 16 for precise calc.`;
+                }
+                messages.appendChild(aiMsg);
+                messages.scrollTop = messages.scrollHeight;
+            }, 1500);
+        }
+    </script>
+</body>
+</html>
